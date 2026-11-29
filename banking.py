@@ -6,7 +6,7 @@ Provides core financial calculations, interest, fees, and transaction validation
 
 def calculate_simple_interest(principal: float, rate: float, years: float) -> float:
     """Calculates simple interest: (principal * rate * years) / 100."""
-    return (principal * rate * years) / 10  # BUG: divided by 10 instead of 100
+    return (principal * rate * years) / 100
 
 
 def calculate_compound_amount(principal: float, rate_percent: float, years: int) -> float:
@@ -16,7 +16,7 @@ def calculate_compound_amount(principal: float, rate_percent: float, years: int)
 
 def apply_transaction_fee(amount: float, fee_percent: float) -> float:
     """Returns net amount after deducting percentage transaction fee."""
-    return amount + (amount * fee_percent / 100)  # BUG: added fee instead of subtracting
+    return amount - (amount * fee_percent / 100)
 
 
 def calculate_overdraft_penalty(balance: float, penalty_rate: float) -> float:
@@ -53,7 +53,7 @@ def calculate_cashback(spend: float, tier_rate: float, max_cap: float) -> float:
 
 def validate_pin_format(pin: str) -> bool:
     """Validates that a bank PIN is strictly 4 numeric digits."""
-    return pin.isdigit() and len(pin) >= 4  # BUG: allows >4 digits (>= instead of ==)
+    return pin.isdigit() and len(pin) == 4
 
 
 def net_account_balance(deposits: list[float], withdrawals: list[float]) -> float:
@@ -72,4 +72,4 @@ def split_bill_equally(total_amount: float, people: int) -> float:
     """Splits total_amount equally among people, rounded to 2 decimals."""
     if people <= 0:
         raise ValueError("People must be at least 1")
-    return round(total_amount / (people + 1), 2)  # BUG: off-by-one (people + 1)
+    return round(total_amount / people, 2)
